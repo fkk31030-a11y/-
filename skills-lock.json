@@ -1,0 +1,152 @@
+{
+  "skills": {
+    "after-effects": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "953beac256537280bdcbc082c80d838c2b861bac97168a42e2b821eb78d32567",
+      "skillPath": "skills/after-effects/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "animation-principles": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "23b5620d07754d39c7749f1385f66e65a148cb26f1e3286050774ba45be331cf",
+      "skillPath": "skills/animation-principles/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "beat-sync-editing": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "95879c7495282bb80eadfa27c93f465e0c706f086f118d9a86de5044b8435068",
+      "skillPath": "skills/beat-sync-editing/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "cinetic": {
+      "commit": "14eff9f5a5d65470d9c3151d13a8aa96a8ef6968",
+      "computedHash": "6868f252a386020da733a8c268b26f28c0ed842439e63f8143253e90930223c5",
+      "skillPath": "skills/cinetic/SKILL.md",
+      "source": "jdjf39/video-creator-skills",
+      "sourceType": "github"
+    },
+    "color-motion": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "4d914d8c796bec95c0963c22861694659ed1c585558fe8ed4344bdbc03cfde21",
+      "skillPath": "skills/color-motion/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "explainer-default": {
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "computedHash": "7eb04a04dde98d7e4f8ec6153588671c680ad7f999f25d21ed4f1f1ecee93da8",
+      "skillPath": "skills/explainer-default/SKILL.md",
+      "source": "Barty-Bart/motion-graphics",
+      "sourceType": "github"
+    },
+    "explainer-engaging": {
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "computedHash": "77b0d09eb4d9d2bcf50d785ce09577d11092fd09fd2d75ba559cc5673c9f7217",
+      "skillPath": "skills/explainer-engaging/SKILL.md",
+      "source": "Barty-Bart/motion-graphics",
+      "sourceType": "github"
+    },
+    "explainer-high-energy": {
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "computedHash": "afa0cd2851ba07261f9a08622efd132634f4ddcf2922c1d4db6dc1cacc8ae3f4",
+      "skillPath": "skills/explainer-high-energy/SKILL.md",
+      "source": "Barty-Bart/motion-graphics",
+      "sourceType": "github"
+    },
+    "logo-animation": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "5b18221b1d6f302bd57e41c9509406cd338eb9d78827a44c69b05a77540e22da",
+      "skillPath": "skills/logo-animation/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "motion-art-direction": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "37edb81f8a7384ce2462d2a45578ff582a01bce0c2e171beb841477002d79d57",
+      "skillPath": "skills/motion-art-direction/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "motion-background": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "626dafd2ab81f1a59e950f15628cd3918882053d7b244f12d20155cba159e168",
+      "skillPath": "skills/motion-background/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "motion-broll": {
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "computedHash": "ddb1adb127644a843943cd9e0af0f9bbe808653024d98a717a43103f74c28788",
+      "skillPath": "skills/motion-broll/SKILL.md",
+      "source": "Barty-Bart/motion-graphics",
+      "sourceType": "github"
+    },
+    "motion-director": {
+      "commit": "14eff9f5a5d65470d9c3151d13a8aa96a8ef6968",
+      "computedHash": "b508992d1ded3df1fd014de24bcd1b0c96459b49261d2f686705787015e22bea",
+      "skillPath": "skills/motion-director/SKILL.md",
+      "source": "jdjf39/video-creator-skills",
+      "sourceType": "github"
+    },
+    "motion-video-director": {
+      "commit": "5db5896235cb2894dab70a94e89d004dfc28d444",
+      "computedHash": "c02052990655c7ac4a9ef4775f831c2b294967fce7c3eccf833e768b24276f00",
+      "skillPath": "skills/motion-video-director/SKILL.md",
+      "source": "mattypark/Motion-graphics-skill",
+      "sourceType": "github"
+    },
+    "motionmaxxing": {
+      "commit": "14eff9f5a5d65470d9c3151d13a8aa96a8ef6968",
+      "computedHash": "ff1e8d0e0a0367cb5c4d9b6ca0b3ebc243302750be1d794c9dd4145e6102c798",
+      "skillPath": "skills/motionmaxxing/SKILL.md",
+      "source": "jdjf39/video-creator-skills",
+      "sourceType": "github"
+    },
+    "object-separation": {
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "computedHash": "8e0ceb86b61c1d416d4ef2619dc6ef33de862bb641d2cd43d3d23b30fa56602f",
+      "skillPath": "skills/object-separation/SKILL.md",
+      "source": "Barty-Bart/motion-graphics",
+      "sourceType": "github"
+    },
+    "reel-editor": {
+      "commit": "14eff9f5a5d65470d9c3151d13a8aa96a8ef6968",
+      "computedHash": "f96b9a44e3f503d2b8fac060c65da348d6997996990a7244aff4a1033b455cb8",
+      "skillPath": "skills/reel-editor/SKILL.md",
+      "source": "jdjf39/video-creator-skills",
+      "sourceType": "github"
+    },
+    "remotion-video": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "c484412ffa80974d60f96d6c71a322dd29fecd8227ca2bc4907b3c7698b0c7b7",
+      "skillPath": "skills/remotion-video/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "shot-composition": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "8e0b44bfeabe90c03ed46279a30c9498fde6bbaa9d0c3d4d1346ed7697029534",
+      "skillPath": "skills/shot-composition/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "sound-effects": {
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "computedHash": "4be0b3d6d09b0d1d60edc4110e9dd845db42f4bcf8b65b21028d0f5a087ba9c7",
+      "skillPath": "skills/sound-effects/SKILL.md",
+      "source": "Barty-Bart/motion-graphics",
+      "sourceType": "github"
+    },
+    "watch-video": {
+      "commit": "14eff9f5a5d65470d9c3151d13a8aa96a8ef6968",
+      "computedHash": "2cf071f48c53a1f02948500ddf484cbf57a9ed03021506222979563c27441b63",
+      "skillPath": "skills/watch-video/SKILL.md",
+      "source": "jdjf39/video-creator-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
