@@ -27,4 +27,7 @@
 5. لو سقطت في ثقب أسود (عدّاد مسافة)
 
 ## إعادة البناء
-`node render.js silent.mp4 4` ثم `./mix.sh` ثم دمج الاثنين بـ ffmpeg.
+النسخة النهائية للنشر: `deepest-ocean-short-v2-motion.mp4`
+1. نزّل اللقطات التسع من ElevenLabs (Flow باسم "Short - أعمق نقطة في البحر") إلى `assets/clips_src/` بأسماء الصور نفسها، مثل `01_surface.mp4`
+2. `uv run --with opencv-python-headless --with numpy python clips.py`
+3. `node render.js silent.mp4 4` ثم `./mix.sh` ثم دمج الاثنين بـ ffmpeg

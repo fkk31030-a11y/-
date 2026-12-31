@@ -23,20 +23,24 @@ const DUR=49.8,$=i=>document.getElementById(i),x=$('c').getContext('2d');
 const N=['01_surface','02_divers','03_gabr','04_dark','05_titanic','06_fish','07_everest','08_bottom','09_bag'];
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,out=k=>1-Math.pow(1-k,3);
 // i image, s start, tr transition (d=descend push, c=cut, u=rise), z zoom from/to, f focus from/to
-const SC=[{i:0,s:0,tr:'c',z:[2.2,1.45],f:[.5,.2,.5,.05]},
-{i:3,s:3.28,tr:'c',z:[1.5,1.7],f:[.5,.45,.5,.47]},{i:4,s:4.0,tr:'c',z:[1.25,1.4],f:[.55,.4,.55,.42]},{i:5,s:4.75,tr:'c',z:[1.35,1.5],f:[.55,.62,.55,.62]},
-{i:1,s:6.0,tr:'d',z:[1.08,1.22],f:[.5,.4,.45,.5]},{i:2,s:9.5,tr:'d',z:[1.06,1.22],f:[.5,.35,.5,.5]},{i:2,s:14.45,tr:'c',z:[1.55,1.75],f:[.5,.44,.5,.5]},
-{i:3,s:17.4,tr:'d',z:[1.02,1.3],f:[.5,.4,.5,.42]},{i:4,s:21.0,tr:'d',z:[1.03,1.22],f:[.5,.3,.5,.55]},{i:5,s:25.6,tr:'d',z:[1.02,1.24],f:[.5,.4,.55,.5]},
-{i:6,s:30.7,tr:'d',z:[1.0,1.0],f:[.5,.5,.5,.5]},{i:7,s:36.1,tr:'d',z:[1.05,1.2],f:[.5,.4,.5,.55]},{i:7,s:39.5,tr:'c',z:[1.6,1.95],f:[.5,.5,.5,.5]},
-{i:8,s:44.45,tr:'c',z:[1.75,1.25],f:[.5,.66,.5,.6]},{i:0,s:49.05,tr:'u',z:[2.2,2.2],f:[.5,.2,.5,.2]}];
+const SC=[{i:0,s:0,tr:'c',z:[2.0,1.5],f:[.5,.2,.5,.08],v:[0,3.6]},
+{i:3,s:3.28,tr:'c',z:[1.4,1.5],f:[.5,.45,.5,.47],v:[3.7,5]},{i:4,s:4.0,tr:'c',z:[1.2,1.28],f:[.55,.4,.55,.42],v:[2.5,3.7]},{i:5,s:4.75,tr:'c',z:[1.3,1.4],f:[.55,.6,.55,.6],v:[2,3.7]},
+{i:1,s:6.0,tr:'d',z:[1.03,1.08],f:[.5,.4,.45,.5],v:[0,4]},{i:2,s:9.5,tr:'d',z:[1.03,1.08],f:[.5,.35,.5,.5],v:[0,3]},{i:2,s:14.45,tr:'c',z:[1.4,1.5],f:[.5,.44,.5,.5],v:[2.7,5]},
+{i:3,s:17.4,tr:'d',z:[1.02,1.1],f:[.5,.4,.5,.42],v:[0.9,5]},{i:4,s:21.0,tr:'d',z:[1.02,1.08],f:[.5,.3,.5,.55],v:[0,5]},{i:5,s:25.6,tr:'d',z:[1.02,1.08],f:[.5,.4,.55,.5],v:[0,5]},
+{i:6,s:30.7,tr:'d',z:[1.02,1.02],f:[.5,.5,.5,.5],v:[0,5]},{i:7,s:36.1,tr:'d',z:[1.03,1.08],f:[.5,.4,.5,.55],v:[0,2.7]},{i:7,s:39.5,tr:'c',z:[1.45,1.6],f:[.5,.5,.5,.5],v:[2,5]},
+{i:8,s:44.45,tr:'c',z:[1.6,1.2],f:[.5,.66,.5,.6],v:[0,5]},{i:0,s:49.05,tr:'u',z:[2.0,2.0],f:[.5,.2,.5,.2],v:[0,0]}];
 const D=[[0,0],[6,0],[7.4,40],[9.6,40],[12.4,332],[17.4,332],[18.5,1000],[21,1000],[23.3,3800],[25.6,3800],[28,8336],[30.7,8336],[36.2,8849],[38.3,10900],[60,10900]];
 let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const P=[...Array(170)].map(()=>({x:R()*1080,y:R()*2000,d:.3+R()*R()*1.7,p:R()*6.3}));
-let img=[],caps=[];
+let caps=[];const cache=new Map(),CF=48,CN=242;
+const key=(sc,t)=>{const n=SC.indexOf(sc),e=(SC[n+1]?.s??DUR)+.45,k=cl((t-sc.s)/(e-sc.s)),f=Math.round(lerp(sc.v[0],sc.v[1],k)*CF);return `clips/${N[sc.i]}/${String(cl(f,0,CN-2)+1).padStart(3,'0')}.jpg`};
+const load=u=>cache.has(u)?0:new Promise((r,j)=>{const i=new Image;i.onload=()=>{cache.set(u,i);r()};i.onerror=()=>j('missing '+u);i.src=u});
+// frames are loaded before each draw, only the ones on screen
+window.frame=async t=>{let n=0;while(SC[n+1]&&t>=SC[n+1].s)n++;const need=[key(SC[n],t)];if(SC[n].tr!='c'&&t-SC[n].s<.5)need.push(key(SC[n-1],t));for(const k of cache.keys())if(!need.includes(k))cache.delete(k);await Promise.all(need.map(load));render(t)};
 function draw(sc,t,oy,al=1){const n=SC.indexOf(sc),e=(SC[n+1]?.s??DUR)+.45,k=cl((t-sc.s)/(e-sc.s)),z=lerp(...sc.z,sc.i==8?out(k):k),w=1080*z,h=1920*z;
  const sw=sc.i==6?0:1,fx=lerp(sc.f[0],sc.f[2],k),fy=lerp(sc.f[1],sc.f[3],k);
- let X=540-fx*w+Math.sin(t*.9)*9*sw,Y=960-fy*h+Math.sin(t*1.3)*11*sw;X=cl(X,1080-w,0);Y=cl(Y,1920-h,0);
- x.globalAlpha=al;x.drawImage(img[sc.i],X,Y+oy,w,h);x.globalAlpha=1}
+ let X=540-fx*w+Math.sin(t*.9)*3*sw,Y=960-fy*h+Math.sin(t*1.3)*4*sw;X=cl(X,1080-w,0);Y=cl(Y,1920-h,0);
+ x.globalAlpha=al;const im=cache.get(key(sc,t));if(im)x.drawImage(im,X,Y+oy,w,h);x.globalAlpha=1}
 function clipDraw(sc,t,oy){x.save();x.beginPath();x.rect(0,oy,1080,1920);x.clip();draw(sc,t,oy);x.restore()}
 function depth(t){let a=D[0];for(const b of D){if(t<b[0]){return lerp(a[1],b[1],io((t-a[0])/(b[0]-a[0])))}a=b}return 10900}
 // travelled distance for snow: base drift + boost in pushes
@@ -60,5 +64,5 @@ window.render=t=>{let n=0;while(SC[n+1]&&t>=SC[n+1].s)n++;const s=SC[n],T=.5,k=(
  const c=caps.filter(c=>t>=c[0].s-.06).pop(),el=$('cap');let h='';if(c){const nx=caps[caps.indexOf(c)+1],end=Math.min(nx?nx[0].s-.06:49.1,c[c.length-1].e+.45);
   if(t<end){const a=out(cl((t-c[0].s+.06)/.16));el.style.transform=`translateY(${(1-a)*26}px) scale(${.9+.1*a})`;el.style.opacity=a;h=c.map((w,i)=>`<span style="color:${t>=w.s-.03&&t<(c[i+1]?.s??w.e+.5)-.03?'#ffd23f':'#fff'}">${w.t}</span>`).join('')}}
  el.innerHTML=h};
-window.ready=(async()=>{caps=window.CAPS;img=await Promise.all(N.map(n=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src='assets/'+n+'.jpg'})));await Promise.all(['900 90px Cairo','700 40px Cairo'].flatMap(f=>[document.fonts.load(f,'عمق'),document.fonts.load(f,'12')]));render(0)});
+window.ready=(async()=>{caps=window.CAPS;await Promise.all(['900 90px Cairo','700 40px Cairo'].flatMap(f=>[document.fonts.load(f,'عمق'),document.fonts.load(f,'12')]));await frame(0)});
 </script></html>
