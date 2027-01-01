@@ -1,18 +1,3 @@
-# ---------- episode 2 props
-def setvis(root,on):
-    for o in root.children_recursive: o.hide_render=not on
-KS=[cookie('k%d'%i,.34) for i in range(12)]
-c.bul=[sph('cbul',FUR,c.h,(0,0,0),(.1,.1,.1),seg=48) for _ in(0,1)]
-m.bul=[sph('mbul',MF,m.h,(0,0,0),(.05,.05,.05),seg=36) for _ in(0,1)]
-jar=E('stand'); bmo('jb',mat('jarb','#e94f64',.25,coat=.6),jar,cyl(.52,.48,.95),(0,0,.5),bev=.08); bmo('jl',GOLD,jar,cyl(.55,.55,.16),(0,0,1.02),bev=.05)
-wsl=E('whistle',m.h,(0,-.60,.10)); sph('w1',GOLD,wsl,(0,-.05,-.02),(.085,.06,.085),seg=24); bmo('w2',GOLD,wsl,box,(0,.03,.035),scl=(.07,.16,.05),bev=.012)
-# treadmill, forward = -y like the cat
-tm=E('tread'); BELT=mat('belt','#2b2440',.6); STR=mat('strp','#ffd23f',.4); TMB=mat('tmb','#e94f64',.3,coat=.6)
-bmo('tb',BELT,tm,box,(0,.1,.24),scl=(2.5,4.6,.30),bev=.12)
-for s in(-1,1): bmo('tr',TMB,tm,box,(s*1.42,.1,.24),scl=(.34,4.9,.44),bev=.12); tube('tp',GOLD,tm,[(s*1.42,-1.9,.4),(s*1.5,-2.0,1.2),(s*1.42,-1.5,1.75)],.07); sph('tk',TMB,tm,(s*1.42,-1.45,1.77),(.13,.13,.13),seg=20)
-stripes=[bmo('ts',STR,tm,box,scl=(2.3,.16,.03)) for _ in range(6)]
-rod=tube('rod',WOOD,None,[(0,0,0)]*3,.05,[1.3,1,.6]); strg=tube('strg',FRAME,None,[(0,0,0)]*2,.014)
-bgl=bpy.data.objects['bg'].data; BGC=tuple(bgl.color); BGE=bgl.energy
 # ---------- shots: t0,t1,pos0,pos1,tgt0,tgt1,lens0,lens1,fstop
 SH=[(0,2.15,(.1,-7.0,2.6),(.1,-6.5,2.55),(.12,0,2.1),(.12,0,2.1),44,46,1.6),
 (2.15,4.2,(-.5,-6.3,2.7),(-.25,-5.5,2.65),(0,0,2.2),(0,0,2.25),44,47,1.4),
@@ -57,13 +42,15 @@ def applycat(q,t):
     for i,o in enumerate(c.bul): s=(-1,1)[i]; k=q.ck; wb=.05*S(t*19+i)*min(1,k); o.location=(s*(.56+.34*k),-.46-.10*k,.30-.07*k); o.scale=(.30+.38*k+wb,.30+.34*k,.30+.31*k-wb); o.hide_render=not(q.vis and k>.02)
     for i,o in enumerate(c.ck): s=(-1,1)[i]; o.scale=(.40+.10*q.ck,.30+.05*q.ck,.30+.06*q.ck)
     for i,e in enumerate(c.ear): s=(-1,1)[i]; e.rotation_euler=(.05*S(t*3+i)+.25*q.hx,s*(.42+q.ear*.6+.05*S(t*2.1+i*2)+(.35 if q.sm<-.5 else 0)),0)
-    for i,(a,h) in enumerate(((q.hl,c.hand[0]),(q.hr,c.hand[1]))): s=(-1,1)[i]; limb(c.arm[i],V((s*1.0*puff*z,-.12,1.62*sq)),a,(s*.28,-.05,-.18)); h.location=a; h.rotation_euler=(0,s*.3,0)
+    for i,(a,h) in enumerate(((q.hl,c.hand[0]),(q.hr,c.hand[1]))): s=(-1,1)[i]; A0=V((s*1.0*puff*z,-.12,1.62*sq)); limb(c.arm[i],A0,a,(s*.28,-.05,-.18)); setbeads(c.armb[i],[A0,(A0+a)/2+V((s*.28,-.05,-.18)),a],.23,.20); h.location=a; h.rotation_euler=(0,s*.3,0)
     for i,f in enumerate(c.ft):
         s=(-1,1)[i]
         if q.run is None: f.location=(s*.55,-.48,.15); f.rotation_euler=(0,0,0)
         else: p=q.run+PI*i; f.location=(s*.52,-.30-.85*C(p),.15+.62*max(0,S(p))); f.rotation_euler=(.7*max(0,S(p)),0,0)
     w1=S(t*2.2); T=[V((.5,.7,.35)),V((1.15,1.0,.55)),V((1.5+.1*w1,1.0,1.25)),V((1.35+.3*w1,.95,1.95))]; setp(c.tail,T); c.tt.location=T[3]
-    b=FUR.node_tree.nodes['Principled BSDF'].inputs['Base Color']; b.default_value=[L(p,q_,q.red*.75) for p,q_ in zip(hexc('#f7912e'),hexc('#ea2f22'))]
+    red(q.red); setbeads(c.tailb,T,.20,.17); c.belly.hide_render=True
+    for o in c.h.children:
+        if o.name.startswith('tuft'): o.hide_render=True
     for i,o in enumerate(c.sw): f=(t*(1.6 if q.run else .8)+i/3)%1; o.location=((-.72,.75,.5)[i],-.62+.6*f*(q.run is not None),1.25-f*.7); o.hide_render=not(q.vis and q.sweat); k=S(PI*f)*(1.5 if q.run else 1); o.scale=(.06*k,.05*k,.09*k)
     for o in c.tr: o.hide_render=True
 def applymou(q,t):
@@ -76,7 +63,7 @@ def applymou(q,t):
     for i,o in enumerate(m.bul): s=(-1,1)[i]; k=q.ck; wb=.022*S(t*21+i)*min(1,k); o.location=(s*(.20+.17*k),-.24-.05*k,.16); o.scale=(.10+.17*k+wb,.10+.15*k,.10+.16*k-wb); o.hide_render=not(q.vis and k>.02)
     for o in wsl.children: o.hide_render=not(q.vis and q.wh)
     for i,e in enumerate(m.ear): s=(-1,1)[i]; e.rotation_euler=(.1*S(t*5+i),s*(.06+.10*S(t*3.3+i)+.12*tk),0)
-    for i,(a,h) in enumerate(((q.hl,m.hand[0]),(q.hr,m.hand[1]))): s=(-1,1)[i]; limb(m.arm[i],(s*.2*z,-.03,.52*sq),a,(s*.07,0,-.05)); h.location=a
+    for i,(a,h) in enumerate(((q.hl,m.hand[0]),(q.hr,m.hand[1]))): s=(-1,1)[i]; A0=V((s*.2*z,-.03,.52*sq)); limb(m.arm[i],A0,a,(s*.07,0,-.05)); setbeads(m.armb[i],[A0,(A0+a)/2+V((s*.07,0,-.05)),a],.055,.048); h.location=a
     setp(m.sct,[(.12,.18,.62),(.28,.36,.55+.05*S(t*6)),(.45,.45,.46+.10*S(t*6-1))]); w=S(t*3); setp(m.tail,[(0,.2,.12),(.25,.5,.08),(.5+.06*w,.5,.3),(.55+.14*w,.45,.62)])
 SPIT=(6.38,6.72,7.0,7.24,7.45,7.64)
 TR=.62 # treadmill heading
