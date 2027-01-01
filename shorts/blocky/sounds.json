@@ -1,0 +1,17 @@
+{"sounds":[
+{"name":"laugh1","sound":"laugh/person","want":"a person laughing"},{"name":"laughs","sound":"laugh/crowd","want":"a group laughing"},
+{"name":"gasp","sound":"gasp/breath","want":"a gasp"},{"name":"scream","sound":"scream/person","want":"a scream"},
+{"name":"cheer","sound":"crowd/cheer","want":"a crowd cheering"},{"name":"grow","sound":"power_up/synth","want":"power up"},
+{"name":"boing","sound":"jump/spring","want":"boing"},{"name":"jump","want":"8-bit jump","n":4},
+{"name":"step","sound":"land/concrete","want":"landing a jump on concrete","n":4},{"name":"pop","sound":"pop/soft","want":"soft pop","n":3},
+{"name":"whoosh","sound":"whoosh/heavy","want":"heavy whoosh"},{"name":"swish","sound":"whoosh/stick","want":"stick swung"},
+{"name":"boomfar","sound":"explosion/far","want":"huge explosion far away"},{"name":"boom","sound":"explosion/near","want":"explosion"},
+{"name":"punch","sound":"punch/body","want":"punch"},{"name":"siren","sound":"siren/pass","want":"siren passing"},
+{"name":"fall","sound":"person/fall","want":"a person falling"},{"name":"door","sound":"door/open","want":"door opening"},
+{"name":"coin","sound":"coin/bright","want":"coin","n":2},{"name":"coins","sound":"coins/handful","want":"handful of coins","n":3},
+{"name":"duck","sound":"duck/quack","want":"a duck quacking","n":4},{"name":"fanfare","sound":"win/fanfare","want":"win fanfare"},
+{"name":"success","sound":"success/triad","want":"success"},{"name":"error","sound":"error/knock","want":"error"},{"name":"lose","want":"8-bit game over"},
+{"name":"tick","sound":"tick/wood","want":"wood tick"},{"name":"riser","want":"a riser before a reveal"},{"name":"wings","sound":"wings/flap","want":"wings flapping"},
+{"name":"fire","want":"a campfire, 5 seconds"},
+{"name":"music8","sound":"bed/8bit","want":"8-bit music loop"},{"name":"musicfun","sound":"bed/playful","want":"playful music loop"},{"name":"musicwarm","sound":"bed/warm","want":"warm music loop"}
+]}

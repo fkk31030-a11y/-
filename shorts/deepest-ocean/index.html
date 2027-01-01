@@ -1,0 +1,68 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/cairo-arabic-900-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FEFF}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/cairo-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Cairo;font-weight:700;src:url(assets/cairo-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FEFF}
+@font-face{font-family:Cairo;font-weight:700;src:url(assets/cairo-latin-700-normal.woff2);unicode-range:U+0000-00FF}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Cairo;color:#fff;position:relative}
+canvas,.shade{position:absolute;inset:0}
+.shade{background:linear-gradient(#000b 0,#0000 26%,#0000 58%,#000a 74%,#000c 100%)}
+.a{position:absolute;left:0;right:0;text-align:center}
+#hook{top:210px;font-weight:900;font-size:98px;line-height:1.28;text-shadow:0 6px 30px #000c}#hook b{color:#ffd23f}
+#depth{top:190px;text-shadow:0 6px 30px #000c}#num{font-weight:900;font-size:176px;line-height:1.1;direction:ltr;font-variant-numeric:tabular-nums}
+#num small{font-size:80px;margin-left:14px;color:#ffd23f}#lab{font-weight:700;font-size:44px;opacity:.85;line-height:1.2}
+#cap{top:1255px;padding:0 50px;font-weight:900;font-size:84px;line-height:1.3;text-shadow:0 0 14px #000,0 5px 0 #0009,0 0 40px #000}
+#cap span{display:inline-block;margin:0 11px}
+#note{top:430px}#note i{font-style:normal;font-weight:700;font-size:42px;background:#000a;border:2px solid #fff4;border-radius:18px;padding:12px 30px;display:inline-block}
+#fl{position:absolute;inset:0;background:#fff}
+</style><canvas id="c" width="1080" height="1920"></canvas><div class="shade"></div>
+<div id="hook" class="a">ماذا يوجد في<br><b>أعمق نقطة</b> بالبحر؟</div>
+<div id="depth" class="a"><div id="lab">العمق</div><div id="num"></div></div>
+<div id="note" class="a"><i>صُوّر عام 1998 على عمق 10,898 م</i></div><div id="cap" class="a"></div><div id="fl"></div>
+<script>
+const DUR=49.8,$=i=>document.getElementById(i),x=$('c').getContext('2d');
+const N=['01_surface','02_divers','03_gabr','04_dark','05_titanic','06_fish','07_everest','08_bottom','09_bag'];
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,out=k=>1-Math.pow(1-k,3);
+// i image, s start, tr transition (d=descend push, c=cut, u=rise), z zoom from/to, f focus from/to
+const SC=[{i:0,s:0,tr:'c',z:[2.0,1.5],f:[.5,.2,.5,.08],v:[0,3.6]},
+{i:3,s:3.28,tr:'c',z:[1.4,1.5],f:[.5,.45,.5,.47],v:[3.7,5]},{i:4,s:4.0,tr:'c',z:[1.2,1.28],f:[.55,.4,.55,.42],v:[2.5,3.7]},{i:5,s:4.75,tr:'c',z:[1.3,1.4],f:[.55,.6,.55,.6],v:[2,3.7]},
+{i:1,s:6.0,tr:'d',z:[1.03,1.08],f:[.5,.4,.45,.5],v:[0,4]},{i:2,s:9.5,tr:'d',z:[1.03,1.08],f:[.5,.35,.5,.5],v:[0,3]},{i:2,s:14.45,tr:'c',z:[1.4,1.5],f:[.5,.44,.5,.5],v:[2.7,5]},
+{i:3,s:17.4,tr:'d',z:[1.02,1.1],f:[.5,.4,.5,.42],v:[0.9,5]},{i:4,s:21.0,tr:'d',z:[1.02,1.08],f:[.5,.3,.5,.55],v:[0,5]},{i:5,s:25.6,tr:'d',z:[1.02,1.08],f:[.5,.4,.55,.5],v:[0,5]},
+{i:6,s:30.7,tr:'d',z:[1.02,1.02],f:[.5,.5,.5,.5],v:[0,5]},{i:7,s:36.1,tr:'d',z:[1.03,1.08],f:[.5,.4,.5,.55],v:[0,2.7]},{i:7,s:39.5,tr:'c',z:[1.45,1.6],f:[.5,.5,.5,.5],v:[2,5]},
+{i:8,s:44.45,tr:'c',z:[1.6,1.2],f:[.5,.66,.5,.6],v:[0,5]},{i:0,s:49.05,tr:'u',z:[2.0,2.0],f:[.5,.2,.5,.2],v:[0,0]}];
+const D=[[0,0],[6,0],[7.4,40],[9.6,40],[12.4,332],[17.4,332],[18.5,1000],[21,1000],[23.3,3800],[25.6,3800],[28,8336],[30.7,8336],[36.2,8849],[38.3,10900],[60,10900]];
+let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const P=[...Array(170)].map(()=>({x:R()*1080,y:R()*2000,d:.3+R()*R()*1.7,p:R()*6.3}));
+let caps=[];const cache=new Map(),CF=48,CN=242;
+const key=(sc,t)=>{const n=SC.indexOf(sc),e=(SC[n+1]?.s??DUR)+.45,k=cl((t-sc.s)/(e-sc.s)),f=Math.round(lerp(sc.v[0],sc.v[1],k)*CF);return `clips/${N[sc.i]}/${String(cl(f,0,CN-2)+1).padStart(3,'0')}.jpg`};
+const load=u=>cache.has(u)?0:new Promise((r,j)=>{const i=new Image;i.onload=()=>{cache.set(u,i);r()};i.onerror=()=>j('missing '+u);i.src=u});
+// frames are loaded before each draw, only the ones on screen
+window.frame=async t=>{let n=0;while(SC[n+1]&&t>=SC[n+1].s)n++;const need=[key(SC[n],t)];if(SC[n].tr!='c'&&t-SC[n].s<.5)need.push(key(SC[n-1],t));for(const k of cache.keys())if(!need.includes(k))cache.delete(k);await Promise.all(need.map(load));render(t)};
+function draw(sc,t,oy,al=1){const n=SC.indexOf(sc),e=(SC[n+1]?.s??DUR)+.45,k=cl((t-sc.s)/(e-sc.s)),z=lerp(...sc.z,sc.i==8?out(k):k),w=1080*z,h=1920*z;
+ const sw=sc.i==6?0:1,fx=lerp(sc.f[0],sc.f[2],k),fy=lerp(sc.f[1],sc.f[3],k);
+ let X=540-fx*w+Math.sin(t*.9)*3*sw,Y=960-fy*h+Math.sin(t*1.3)*4*sw;X=cl(X,1080-w,0);Y=cl(Y,1920-h,0);
+ x.globalAlpha=al;const im=cache.get(key(sc,t));if(im)x.drawImage(im,X,Y+oy,w,h);x.globalAlpha=1}
+function clipDraw(sc,t,oy){x.save();x.beginPath();x.rect(0,oy,1080,1920);x.clip();draw(sc,t,oy);x.restore()}
+function depth(t){let a=D[0];for(const b of D){if(t<b[0]){return lerp(a[1],b[1],io((t-a[0])/(b[0]-a[0])))}a=b}return 10900}
+// travelled distance for snow: base drift + boost in pushes
+function trav(t){let d=t*95;for(const s of SC)if(s.tr!='c'){const k=cl((t-s.s+.1)/.7);d+=(s.tr=='u'?-1:1)*io(k)*1500}return d}
+window.render=t=>{let n=0;while(SC[n+1]&&t>=SC[n+1].s)n++;const s=SC[n],T=.5,k=(t-s.s)/T;x.fillStyle='#000';x.fillRect(0,0,1080,1920);
+ if(s.tr!='c'&&k<1){const dir=s.tr=='u'?-1:1;for(let m=0;m<5;m++){const q=io(cl(k-m*.018)),o=-1920*q*dir;x.globalAlpha=1;
+   x.save();x.globalAlpha=1/(m+1);const a=x.globalAlpha;
+   for(const [c,yy] of [[SC[n-1],o],[s,o+1920*dir]]){x.save();x.beginPath();x.rect(0,yy,1080,1920);x.clip();draw(c,t,yy,a);x.restore()}x.restore();
+   if(m==4){const sy=o+(dir>0?1920:0),g=x.createLinearGradient(0,sy-420,0,sy+420);g.addColorStop(0,'#0000');g.addColorStop(.5,'#000e');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,sy-420,1080,840)}}
+ }else draw(s,t,0);
+ // blackout before the reveal, then the light comes on
+ const bl=t<44.45?cl((t-43.1)/.55):0;if(bl){x.fillStyle=`rgba(0,0,0,${bl})`;x.fillRect(0,0,1080,1920)}
+ const tv=trav(t),sp=trav(t)-trav(t-1/30);for(const p of P){let y=(((p.y-tv*p.d*.55)%2000)+2000)%2000-40,X=p.x+Math.sin(t*.7+p.p)*14*p.d,l=Math.min(90,Math.abs(sp)*p.d*.5);
+  x.strokeStyle=`rgba(200,225,240,${(.16+.22*p.d)*(1-bl*.8)})`;x.lineWidth=1.2+p.d*2;x.lineCap='round';x.beginPath();x.moveTo(X,y);x.lineTo(X,y+l+.1);x.stroke()}
+ const hk=t<5.95||t>49.35;$('hook').style.opacity=t<5.95?1-cl((t-5.7)/.25):cl((t-49.35)/.3);$('hook').style.display=hk?'':'none';
+ const dp=!hk;$('depth').style.opacity=dp?cl((t-6)/.25)*(1-cl((t-49.1)/.2))*(1-bl):0;
+ $('num').innerHTML=Math.round(depth(t)).toLocaleString('en-US')+'<small>م</small>';
+ const land=[7.4,12.4,18.5,23.3,28,38.3].map(a=>t>=a?Math.exp(-(t-a)*7):0).reduce((a,b)=>Math.max(a,b),0);$('num').style.transform=`scale(${1+land*.13})`;$('num').style.color=land>.12?'#ffd23f':'#fff';
+ $('note').style.opacity=cl((t-45.5)/.3)*(1-cl((t-48.9)/.15));
+ $('fl').style.opacity=t>=44.45&&t<44.8?.55*(1-(t-44.45)/.35):[3.28,4,4.75].some(a=>t>=a&&t<a+.07)?.35:0;
+ const c=caps.filter(c=>t>=c[0].s-.06).pop(),el=$('cap');let h='';if(c){const nx=caps[caps.indexOf(c)+1],end=Math.min(nx?nx[0].s-.06:49.1,c[c.length-1].e+.45);
+  if(t<end){const a=out(cl((t-c[0].s+.06)/.16));el.style.transform=`translateY(${(1-a)*26}px) scale(${.9+.1*a})`;el.style.opacity=a;h=c.map((w,i)=>`<span style="color:${t>=w.s-.03&&t<(c[i+1]?.s??w.e+.5)-.03?'#ffd23f':'#fff'}">${w.t}</span>`).join('')}}
+ el.innerHTML=h};
+window.ready=(async()=>{caps=window.CAPS;await Promise.all(['900 90px Cairo','700 40px Cairo'].flatMap(f=>[document.fonts.load(f,'عمق'),document.fonts.load(f,'12')]));await frame(0)});
+</script></html>

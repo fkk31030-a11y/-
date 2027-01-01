@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/053201007761/scratchpad/toon; venv/bin/python ep2/mix.py && ffmpeg -v error -y -i ep2/raw.wav -af "acompressor=threshold=-16dB:ratio=2.5:attack=8:release=120,loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.84:level=0" -ar 48000 ep2/mix.wav && ffmpeg -hide_banner -i ep2/mix.wav -af ebur128=peak=true -f null - 2>&1 | grep -E 'I:|LRA:|Peak:|Duration'
